@@ -19,6 +19,12 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.cla
 // preselect loan from ?loan=
 const q=new URLSearchParams(location.search).get('loan'),sel=$('#enq select[name=loan]');
 if(q&&sel){const m=[...sel.options].find(o=>o.text.toLowerCase().startsWith(q.slice(0,6)));if(m)sel.value=m.text}
-// form -> mailto
-const fm=$('#enq');if(fm)fm.onsubmit=e=>{e.preventDefault();const d=new FormData(fm);const body=[...d.entries()].map(([k,v])=>k+': '+v).join('\n');location.href='mailto:adhirathmauryasb05@gmail.com?subject='+encodeURIComponent('Loan Enquiry - '+d.get('loan'))+'&body='+encodeURIComponent(body);$('#ok').hidden=false};
+// form -> WhatsApp
+const WA='919076755277';
+const fm=$('#enq');if(fm)fm.onsubmit=e=>{e.preventDefault();
+const lines=[];[...fm.elements].forEach(el=>{if(!el.name||el.type==='submit'||el.type==='button')return;const v=(el.value||'').trim();if(!v)return;const lb=el.closest('label');let t=lb&&lb.firstChild?lb.firstChild.textContent:el.name;t=t.replace('*','').trim()||el.name;lines.push('*'+t+':* '+v)});
+const loan=(fm.elements.loan&&fm.elements.loan.value)||'';
+const msg='*New Loan Enquiry'+(loan?' - '+loan:'')+'*\nR.K. Fintech website\n\n'+lines.join('\n');
+const ok=$('#ok');if(ok){ok.textContent='Thank you! WhatsApp is opening with your enquiry. Just press Send.';ok.hidden=false}
+window.location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg)};
 })();
